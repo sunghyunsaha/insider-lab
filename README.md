@@ -12,8 +12,20 @@ probability of backtest overfitting, Holm and Benjamini-Hochberg).
 ## Results
 
 <!-- results:start -->
-Not run on real data yet. `make demo` runs the whole pipeline on synthetic data with a
-planted effect; the research workflow fills this section from `reports/results/`.
+**Data:** REAL: SEC Insider Transactions Data Sets 2006q1 to 2026q3; daily prices for 3,883 tickers (yfinance 3,883); USD/KRW from FRED DEXKOUS. In-sample 2009-01-02 to 2023-12-29; 2024 onwards is held out and has not been looked at.
+
+**Headline.** 0 of 5 confirmatory hypotheses survive Holm at 5% (none). Officer and director purchases (H1) earned +2.3% a year over SPY after modelled costs (t = 0.83). The best of 36 variants has an annualised information ratio of 0.27 against 0.36 expected from luck alone: **deflated Sharpe ratio 0.35** (0.95 needed), **probability of backtest overfitting 0.39**.
+
+| Hypothesis | Events | Effect a year | t (HAC) | p Holm | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| **H1** Open-market purchases by officers and directors beat the S&P 500 after costs. | 26418 | +2.3% | 0.83 | 0.816 | not supported |
+| **H2** Opportunistic buyers beat routine buyers. | 5082 vs 1245 | +6.4% | 1.77 | 0.190 | not supported |
+| **H3** Cluster purchases (3+ insiders in 30 days) beat single-insider purchases. | 7805 vs 12410 | +1.4% | 0.75 | 0.816 | not supported |
+| **H4** Purchases after a 20%+ drop over 63 trading days beat other purchases. | 6311 vs 18932 | -4.2% | -1.11 | 0.980 | not supported |
+| **H5** Negative control: routine buyers show no excess return over the S&P 500. | 1245 | -3.2% | -0.69 | n/a (control) | control passes |
+| **H6** Purchases that raise the insider's holding by 10%+ beat smaller ones. | 14864 vs 11554 | +0.0% | 0.03 | 0.980 | not supported |
+
+Full report: [reports/REPORT.md](reports/REPORT.md)
 <!-- results:end -->
 
 ## How it works
